@@ -177,4 +177,19 @@
   <data name="MessageError" xml:space="preserve">
     <value>エラー</value>
   </data>
+  <data name="MessagePakUnpackSuccess" xml:space="preserve">
+    <value>展開が完了しました！</value>
+  </data>
+  <data name="MessagePakPackSuccess" xml:space="preserve">
+    <value>パックが完了しました！</value>
+  </data>
+  <data name="MessagePakUnpackFailed" xml:space="preserve">
+    <value>展開に失敗しました：</value>
+  </data>
+  <data name="MessagePakPackFailed" xml:space="preserve">
+    <value>パックに失敗しました：</value>
+  </data>
+  <data name="MessageTooManyFiles" xml:space="preserve">
+    <value>cfgインデックスのカウントは1バイト（最大255ファイル）のため、現在のpakには{0}個のファイルが含まれており、操作を中止しました。</value>
+  </data>
 </root>

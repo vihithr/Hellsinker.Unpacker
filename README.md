@@ -60,19 +60,6 @@ dotnet build HsUnpack.sln -c Release
 - 支持自定义密钥起始索引和数据偏移量
 - 算法实现位于 `HsUnpack/CtxCrypto.cs`
 
-### Python 脚本支持
-项目包含独立的 Python 脚本 `decrypt_packet.py`，提供命令行方式的 CTX 文件处理：
-```bash
-# 解密（自动检测模式）
-python decrypt_packet.py messages.ctx
-
-# 使用指定模式解密
-python decrypt_packet.py messages.ctx output.txt 51BCD4
-
-# 加密
-python decrypt_packet.py --encrypt messages.txt messages.ctx 51BCD4
-```
-
 ## 目录结构
 ```
 HsUnpack/
@@ -81,7 +68,6 @@ HsUnpack/
 │   ├── HsDataProgress.cs  # PAK 打包/解包逻辑
 │   ├── Form1.cs           # 主窗体逻辑
 │   └── Properties/        # 多语言资源文件
-├── decrypt_packet.py      # Python 命令行工具
 └── README.md
 ```
 
@@ -159,19 +145,6 @@ Outputs to `HsUnpack/bin/Release/net8.0-windows/`.
 - Supports custom key start index and data offset
 - Implementation located in `HsUnpack/CtxCrypto.cs`
 
-### Python Script Support
-The project includes a standalone Python script `decrypt_packet.py` for command-line CTX file processing:
-```bash
-# Decrypt (auto-detect mode)
-python decrypt_packet.py messages.ctx
-
-# Decrypt with specific mode
-python decrypt_packet.py messages.ctx output.txt 51BCD4
-
-# Encrypt
-python decrypt_packet.py --encrypt messages.txt messages.ctx 51BCD4
-```
-
 ## Project Layout
 ```
 HsUnpack/
@@ -180,7 +153,6 @@ HsUnpack/
 │   ├── HsDataProgress.cs  # PAK packing/unpacking logic
 │   ├── Form1.cs           # Main form logic
 │   └── Properties/        # Multi-language resource files
-├── decrypt_packet.py      # Python command-line tool
 └── README.md
 ```
 

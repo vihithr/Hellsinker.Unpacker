@@ -18,6 +18,11 @@ namespace HsUnpack
         public static void UnpackDoProgress(string filepath)
         {
             dataNum = BitConverter.ToInt32(ReadBytesRange(filepath, indexDataNumOffset, 4));
+            if (dataNum > 255)
+            {
+                // .cfg 索引的文件数量只有 1 字节，超出会被静默截断导致封包时读错
+                throw new InvalidOperationException(string.Format(Properties.Resources.MessageTooManyFiles, dataNum));
+            }
             byte[] indexData = { (byte)dataNum };
             indexData = indexData.Combine(ReadBytesRange(filepath, 0, dataNum * 0x100));   //读取保存配置数据
             string indexDataPath = Path.Combine(Path.GetDirectoryName(filepath), Path.GetFileNameWithoutExtension(filepath), Path.GetFileNameWithoutExtension(filepath) + ".cfg");
@@ -32,7 +37,7 @@ namespace HsUnpack
                 Console.WriteLine("success");
             }
             WriteBinaryFile(indexDataPath, indexData);
-            MessageBox.Show("宛成");
+            MessageBox.Show(Properties.Resources.MessagePakUnpackSuccess, Properties.Resources.MessageSuccess);
         }
 
         public static void PackDoProgress(string filepath)
@@ -63,7 +68,7 @@ namespace HsUnpack
             }
             WriteBytes(dataPath, indexDataNumOffset, lengthIndexOffsetData);
             WriteBytes(dataPath, offsetIndexOffset, offsetIndexOffsetData);
-            MessageBox.Show("宛成");
+            MessageBox.Show(Properties.Resources.MessagePakPackSuccess, Properties.Resources.MessageSuccess);
         }
         public static void WriteBinaryFile(string tempFilePath, byte[] data)
         {

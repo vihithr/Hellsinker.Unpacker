@@ -77,7 +77,26 @@ namespace HsUnpack
 
         private void button2_Click(object sender, EventArgs e)
         {
-            HsDataProgress.UnpackDoProgress(textBox1.Text);
+            try
+            {
+                if (string.IsNullOrEmpty(textBox1.Text))
+                {
+                    MessageBox.Show(Properties.Resources.MessageSelectFile, Properties.Resources.MessageError, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (!File.Exists(textBox1.Text))
+                {
+                    MessageBox.Show(Properties.Resources.MessageFileNotFound, Properties.Resources.MessageError, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                HsDataProgress.UnpackDoProgress(textBox1.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"{Properties.Resources.MessagePakUnpackFailed}\n{ex.Message}", Properties.Resources.MessageError, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         private void button3_Click(object sender, EventArgs e)
         {
@@ -90,7 +109,26 @@ namespace HsUnpack
 
         private void button4_Click(object sender, EventArgs e)
         {
-            HsDataProgress.PackDoProgress(textBox2.Text);
+            try
+            {
+                if (string.IsNullOrEmpty(textBox2.Text))
+                {
+                    MessageBox.Show(Properties.Resources.MessageSelectFile, Properties.Resources.MessageError, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (!File.Exists(textBox2.Text))
+                {
+                    MessageBox.Show(Properties.Resources.MessageFileNotFound, Properties.Resources.MessageError, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                HsDataProgress.PackDoProgress(textBox2.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"{Properties.Resources.MessagePakPackFailed}\n{ex.Message}", Properties.Resources.MessageError, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button5_Click(object sender, EventArgs e)

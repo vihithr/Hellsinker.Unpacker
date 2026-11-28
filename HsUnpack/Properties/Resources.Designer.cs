@@ -239,5 +239,49 @@ namespace HsUnpack.Properties {
                 return ResourceManager.GetString("MessageError", resourceCulture);
             }
         }
+        /// <summary>
+        ///   查找类似 解包完成！ 的本地化字符串。
+        /// </summary>
+        internal static string MessagePakUnpackSuccess {
+            get {
+                return ResourceManager.GetString("MessagePakUnpackSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 封包完成！ 的本地化字符串。
+        /// </summary>
+        internal static string MessagePakPackSuccess {
+            get {
+                return ResourceManager.GetString("MessagePakPackSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 解包失败： 的本地化字符串。
+        /// </summary>
+        internal static string MessagePakUnpackFailed {
+            get {
+                return ResourceManager.GetString("MessagePakUnpackFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 封包失败： 的本地化字符串。
+        /// </summary>
+        internal static string MessagePakPackFailed {
+            get {
+                return ResourceManager.GetString("MessagePakPackFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 .cfg 索引计数为单字节，最多支持 255 个文件，当前 pak 包含 {0} 个文件，已中止操作。 的本地化字符串。
+        /// </summary>
+        internal static string MessageTooManyFiles {
+            get {
+                return ResourceManager.GetString("MessageTooManyFiles", resourceCulture);
+            }
+        }
     }
 }

@@ -177,4 +177,19 @@
   <data name="MessageError" xml:space="preserve">
     <value>Error</value>
   </data>
+  <data name="MessagePakUnpackSuccess" xml:space="preserve">
+    <value>Unpack complete!</value>
+  </data>
+  <data name="MessagePakPackSuccess" xml:space="preserve">
+    <value>Pack complete!</value>
+  </data>
+  <data name="MessagePakUnpackFailed" xml:space="preserve">
+    <value>Unpack failed:</value>
+  </data>
+  <data name="MessagePakPackFailed" xml:space="preserve">
+    <value>Pack failed:</value>
+  </data>
+  <data name="MessageTooManyFiles" xml:space="preserve">
+    <value>The .cfg index stores the entry count in a single byte (max 255); this pak contains {0} files. Operation aborted.</value>
+  </data>
 </root>

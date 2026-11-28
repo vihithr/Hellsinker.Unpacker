@@ -177,4 +177,19 @@
   <data name="MessageError" xml:space="preserve">
     <value>错误</value>
   </data>
+  <data name="MessagePakUnpackSuccess" xml:space="preserve">
+    <value>解包完成！</value>
+  </data>
+  <data name="MessagePakPackSuccess" xml:space="preserve">
+    <value>封包完成！</value>
+  </data>
+  <data name="MessagePakUnpackFailed" xml:space="preserve">
+    <value>解包失败：</value>
+  </data>
+  <data name="MessagePakPackFailed" xml:space="preserve">
+    <value>封包失败：</value>
+  </data>
+  <data name="MessageTooManyFiles" xml:space="preserve">
+    <value>.cfg 索引计数为单字节，最多支持 255 个文件，当前 pak 包含 {0} 个文件，已中止操作。</value>
+  </data>
 </root>
